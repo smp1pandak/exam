@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Pilih Kelas - Asesmen Online SMP Negeri 1 Pandak</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css?v=20261209b" />
+  <style>
+    .pk-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#1e3a8a,#2563eb);}
+    .pk-card{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+    .pk-card img{width:64px;height:64px;object-fit:contain;}
+    .pk-card h1{font-size:22px;margin:10px 0 4px;color:#0f172a;}
+    .pk-card p{color:#64748b;font-size:14px;margin:0 0 18px;}
+    .pk-btn{display:block;width:100%;padding:18px;margin-bottom:12px;border:0;border-radius:14px;font-size:22px;font-weight:800;color:#fff;background:#2563eb;cursor:pointer;}
+    .pk-btn:active{transform:scale(.98);}
+    .pk-btn.k8{background:#059669;}.pk-btn.k9{background:#d97706;}
+    .pk-note{font-size:12px;color:#94a3b8;margin-top:6px;}
+  </style>
+</head>
+<body class="notranslate">
+<div class="pk-wrap"><div class="pk-card">
+  <img src="logo.png" alt="Logo SMP Negeri 1 Pandak" />
+  <h1>Asesmen Online</h1>
+  <p>SMP Negeri 1 Pandak<br>Pilih kelas Anda terlebih dahulu</p>
+  <button class="pk-btn" data-k="7">Kelas 7</button>
+  <button class="pk-btn k8" data-k="8">Kelas 8</button>
+  <button class="pk-btn k9" data-k="9">Kelas 9</button>
+  <div class="pk-note">Pilihan diingat di perangkat ini. Salah pilih? Pada halaman login ketuk "Ganti kelas".</div>
+</div></div>
+<script>
+(function () {
+  var m = /[?&]next=([^&]+)/.exec(location.search), next = m ? decodeURIComponent(m[1]) : 'index.html';
+  if (['index.html', 'guru.html', 'admin.html'].indexOf(next) < 0) next = 'index.html';
+  Array.prototype.forEach.call(document.querySelectorAll('.pk-btn'), function (b) {
+    b.onclick = function () {
+      try { localStorage.setItem('pansaKelas', b.getAttribute('data-k')); } catch (e) { /* abaikan */ }
+      location.href = next + '?k=' + b.getAttribute('data-k');
+    };
+  });
+})();
+</script>
+</body></html>
